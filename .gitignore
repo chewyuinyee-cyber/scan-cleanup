@@ -1,0 +1,10 @@
+.venv/
+.runtime/
+.tools/
+data/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+*.log
+scanprep_data/

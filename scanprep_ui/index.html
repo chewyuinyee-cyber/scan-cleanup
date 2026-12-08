@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan Prep · YUINSWORKS</title>
+<link rel="stylesheet" href="style.css?v=8">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/build/three.module.js",
+  "three/addons/": "/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-import" viewBox="0 0 32 32"><path d="M5 20v6h22v-6" /><path d="M16 4v15M10 13l6 6 6-6" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-align" viewBox="0 0 32 32"><rect x="4" y="9" width="13" height="13" rx="1"/><rect x="15" y="5" width="13" height="13" rx="1" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-realign" viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7.1" /><path d="M26 4v6h-6" stroke="#ec4b4f"/><circle cx="16" cy="16" r="2.5" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-manual" viewBox="0 0 32 32"><circle cx="7" cy="8" r="2.5" stroke="#ec4b4f"/><circle cx="25" cy="10" r="2.5" stroke="#ec4b4f"/><circle cx="14" cy="25" r="2.5" stroke="#ec4b4f"/><path d="M9 9.5l13.5 1M8 10.5l5 12.5M23.5 12l-8 11"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 32 32"><circle cx="9" cy="23" r="4"/><circle cx="23" cy="23" r="4"/><path d="M11.5 20L24 5M20.5 20L8 5" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-specks" viewBox="0 0 32 32"><circle cx="8" cy="9" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="22" cy="10" r="1.6" fill="currentColor" stroke="none"/><circle cx="11" cy="15" r="1.6" fill="currentColor" stroke="none"/><circle cx="25" cy="17" r="1.6" fill="currentColor" stroke="none"/><path d="M5 27l7-7h8l7 7z" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 32 32"><path d="M16 4l11 7v10l-11 7-11-7V11z"/><path d="M16 4v24M5 11l22 10M27 11L5 21" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-holes" viewBox="0 0 32 32"><path d="M4 22l12-16 12 16z"/><ellipse cx="16" cy="18" rx="4.5" ry="2.8" stroke="#ec4b4f"/><path d="M26 4v6M23 7h6" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-smooth" viewBox="0 0 32 32"><path d="M4 24h24"/><path d="M5 18l2-3 2 2 2-4 2 3 2-2" /><path d="M15 15c4-4 9-4 13 0" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-even" viewBox="0 0 32 32"><path d="M5 25V9h22v16"/><path d="M5 9l3-2 3 2 3-2 3 2 3-2 3 2 3-2 2 2" opacity=".45"/><path d="M4 13h24" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 32 32"><path d="M9 13h12a6 6 0 0 1 0 12h-6"/><path d="M13 8l-5 5 5 5" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-projects" viewBox="0 0 32 32"><rect x="4" y="5" width="10" height="9" rx="1"/><rect x="18" y="5" width="10" height="9" rx="1"/><rect x="4" y="18" width="10" height="9" rx="1"/><rect x="18" y="18" width="10" height="9" rx="1" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-export" viewBox="0 0 32 32"><path d="M5 12v14h22V12"/><path d="M16 20V4M10 10l6-6 6 6" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-cad" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16" rx="1.5"/><path d="M12 27h8M16 22v5"/><path d="M10 17l4-6 3 4 2-2 3 4" stroke="#ec4b4f"/></symbol>
+    <symbol id="i-full" viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-front" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M5 5l3-2h12l-1 2" opacity=".5"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8" opacity=".5"/></symbol>
+    <symbol id="i-side" viewBox="0 0 24 24"><path d="M6 5l8-2v18l-8-2z"/><path d="M14 3l4 3v12l-4 3" opacity=".5"/></symbol>
+    <symbol id="i-iso" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12v9M12 12l8-4.5M12 12L4 7.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-model" viewBox="0 0 24 24"><path d="M12 3L3 20h18z"/><path d="M12 3v17M7.5 12h9" opacity=".7"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><circle cx="6" cy="8" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="9" r="1.5" fill="currentColor" stroke="none"/><circle cx="9" cy="14" r="1.5" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/><circle cx="7" cy="20" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M6 3l12 8-5.5 1.5L15 19l-2.5 1.2-2.6-6.2L6 18z"/></symbol>
+    <symbol id="i-poly" viewBox="0 0 24 24"><path d="M5 5l12-1-2 6 5 3-6 7-5-4z"/><circle cx="11" cy="16" r="2"/></symbol>
+    <symbol id="i-lasso" viewBox="0 0 24 24"><ellipse cx="13" cy="9.5" rx="8" ry="5.5"/><path d="M8.5 14c-2 1-3 2.5-2 4 .8 1.2 2.6 1 3-.5.4-1.4-1.6-2-3-1"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M5 9.5c4 1.5 10 1.5 14 0M4 13.5c5 2 11 2 16 0M6.5 17.5c3.5 1.2 7.5 1.2 11 0" opacity=".8"/><circle cx="12" cy="11" r="2.4"/></symbol>
+    <symbol id="i-invert" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke-dasharray="2.5 2.5"/><path d="M20 4L4 20h16z" fill="currentColor"/></symbol>
+    <symbol id="i-erase" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="5"/><path d="M8.5 15.5l7-7"/></symbol>
+  </defs>
+</svg>
+
+<div class="titlebar">
+  <div class="app">YUINSWORKS Scan Prep</div>
+  <div class="doc" id="docTitle">No job open</div>
+  <div class="steps-mini"><ol class="steps" id="steps">
+    <li data-step="1">Clean &amp; align</li><li data-step="2">Check</li><li data-step="3">Mesh</li><li data-step="4">Export</li>
+  </ol></div>
+</div>
+
+<nav class="ribbon" id="ribbon">
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn big" id="rProjects" title="Browse your projects: continue one or start a new one"><svg><use href="#i-projects"/></svg><span>Projects</span></button>
+      <button class="rbtn big" data-tool="import"><svg><use href="#i-import"/></svg><span>New Merge</span></button>
+    </div>
+    <div class="rlabel">Project</div>
+  </div>
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn" data-tool="align" id="rAlign"><svg><use href="#i-align"/></svg><span>Alignment</span></button>
+      <span class="rsep"></span>
+      <button class="rbtn" id="rAuto" title="Auto realign the selected scan"><svg><use href="#i-realign"/></svg><span>Realign</span></button>
+      <button class="rbtn" id="rManual" title="Pick matching points to align the selected scan"><svg><use href="#i-manual"/></svg><span>Manual</span></button>
+      <button class="rbtn" id="rCut" title="Lasso-cut junk from the selected scan"><svg><use href="#i-cut"/></svg><span>Cut</span></button>
+      <button class="rbtn" id="rSpecks" title="Remove edge specks on all scans"><svg><use href="#i-specks"/></svg><span>Specks</span></button>
+    </div>
+    <div class="rlabel">Point Cloud Edit</div>
+  </div>
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn" data-tool="mesh" id="rMesh"><svg><use href="#i-mesh"/></svg><span>Mesh</span></button>
+      <span class="rsep"></span>
+      <button class="rbtn" id="rHoles" title="Pick holes in the merged mesh and patch them"><svg><use href="#i-holes"/></svg><span>Fill Holes</span></button>
+      <button class="rbtn" id="rSmooth" title="Smooth or even out an area of the merged mesh: paint it red, then pick Even red (bumpy edges) or Smooth red (rough patches)"><svg><use href="#i-smooth"/></svg><span>Smooth</span></button>
+      <button class="rbtn" id="rEven" title="Even out bumpy edges and rims of the merged mesh, keeping them sharp and in place: paint the edge red, then click ▭ Even red"><svg><use href="#i-even"/></svg><span>Even</span></button>
+      <span class="rsep"></span>
+      <button class="rbtn" id="rUndo" title="Undo the last mesh edit (Ctrl+Z)"><svg><use href="#i-undo"/></svg><span>Undo</span></button>
+    </div>
+    <div class="rlabel">Mesh Edit</div>
+  </div>
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn" data-tool="export" id="rExport"><svg><use href="#i-export"/></svg><span>Export</span></button>
+      <button class="rbtn" id="rSend" title="Send the merged mesh to the CAD dashboard (port 8300)"><svg><use href="#i-cad"/></svg><span>To CAD</span></button>
+    </div>
+    <div class="rlabel">Output</div>
+  </div>
+  <div class="rgroup">
+    <div class="rbtns">
+      <button class="rbtn" id="rFull"><svg><use href="#i-full"/></svg><span>Fullscreen</span></button>
+    </div>
+    <div class="rlabel">&nbsp;</div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="projects" id="projects" hidden>
+    <div class="projects-head">
+      <h1>Projects</h1>
+      <input id="projectSearch" type="search" placeholder="Search projects" autocomplete="off">
+      <select id="projectSort" title="Sort">
+        <option value="updated">Last changed</option>
+        <option value="created">Newest first</option>
+        <option value="name">Name</option>
+      </select>
+      <button class="secondary" id="projectsClose" title="Back to the open project (Esc)">Back to project</button>
+    </div>
+    <div class="project-grid" id="projectGrid"></div>
+  </section>
+  <aside class="sidebar">
+    <div class="side-head"><span class="side-title">Model</span><button class="link" data-tool="import">New merge +</button></div>
+    <ul class="model-list" id="jobList"><li class="empty">No jobs yet</li></ul>
+    <div class="props">
+      <div class="side-sub">Properties</div>
+      <dl class="stats" id="props"><dt>—</dt><dd></dd></dl>
+    </div>
+  </aside>
+
+  <section class="stage">
+    <div id="viewer"></div>
+    <canvas id="gizmo" width="120" height="120"></canvas>
+    <div class="hints" id="hints"></div>
+    <div class="empty-state" id="emptyState">
+      <h1>Merge Revopoint scans</h1>
+      <p>Click <b>New Merge</b> and add two or more overlapping scans.<br>One scan alone is just cleaned up.</p>
+    </div>
+    <div class="colorpill" id="colorPill" hidden>
+      <button data-color="color"><i class="dot multi"></i>Color</button>
+      <button data-color="mono"><i class="dot mono"></i>No Color</button>
+    </div>
+    <div class="toolbar rendering" id="toolbar" hidden>
+      <div class="rtitle">Rendering</div>
+      <button id="viewAligned" class="radio">Aligned scans</button>
+      <button id="viewMesh" class="radio">Merged mesh</button>
+      <button id="fitBtn" hidden>Fit</button>
+    </div>
+    <button class="edge left" id="toggleLeft" title="Hide / show model panel">‹</button>
+    <button class="edge right" id="toggleRight" title="Hide / show tool panel">›</button>
+    <div class="pickbar" id="pickbar" hidden></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <svg class="tool-icon" id="toolIcon"><use href="#i-import"/></svg>
+      <h2 id="toolTitle">New Merge</h2>
+    </div>
+
+    <div id="toolImport" class="tool">
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" multiple accept=".ply,.obj,.stl">
+        <span>Drop Revo Scan exports here<br><small>PLY · OBJ · STL, mesh or point cloud</small></span>
+      </label>
+      <ol class="files" id="fileList"></ol>
+      <p class="hint" id="fileHint">The first scan is the reference; the others are aligned to it.</p>
+      <label class="field">Name <input id="jobName" placeholder="optional, e.g. pillar cover"></label>
+      <label class="check" title="Only if the turntable/table/base plate is in the scan; otherwise it may cut a flat face of the part"><input type="checkbox" id="optPlane"> Remove turntable / table / base plate</label>
+      <label class="check" title="Delete every piece that is not touching (or within a few mm of) the part"><input type="checkbox" id="optMain" checked> Keep only the main object</label>
+      <details>
+        <summary>Cleanup options</summary>
+        <label class="field">Keep pieces within <span><input id="optGap" type="number" step="0.5" min="0" value="0"> mm of the part, 0 = auto</span></label>
+        <label class="field">Debris: drop pieces smaller than <span><input id="optMinPart" type="number" step="0.001" min="0" max="0.5" value="0.005"> × largest</span></label>
+        <label class="field">Outlier strictness (point clouds) <span><input id="optOutlier" type="number" step="0.1" min="0" max="10" value="2"> σ, 0 = off</span></label>
+        <label class="field">Alignment resolution <span><input id="optVoxel" type="number" step="0.05" min="0" value="0"> mm, 0 = auto</span></label>
+        <label class="field">Poor alignment below fitness <span><input id="optFitness" type="number" step="0.05" min="0" max="1" value="0.3"></span></label>
+      </details>
+      <div class="note">Each scan is cleaned (table, debris, outliers), then aligned to the first one. You can check and fix the alignment before building the mesh.</div>
+      <button class="primary" id="startBtn" disabled>Clean &amp; align</button>
+    </div>
+
+    <div id="toolJob" class="tool" hidden>
+      <div class="jobline"><span id="jobTitle"></span><span class="badge" id="jobStatus"></span></div>
+      <div id="jobError" class="error" hidden></div>
+      <div id="progress" class="progress" hidden><span class="spinner"></span><span id="progressText"></span></div>
+      <div id="panelBody"></div>
+      <details class="log"><summary>Log</summary><pre id="logText"></pre></details>
+      <button class="ghost danger" id="deleteBtn"><svg class="ico"><use href="#i-trash"/></svg> Delete job</button>
+    </div>
+  </aside>
+
+  <nav class="strip" id="strip">
+    <button data-sel="navigate" title="Navigate: left-drag rotates"><svg><use href="#i-cursor"/></svg></button>
+    <button data-sel="polygon" title="Polygon select: click corners, double-click or Enter to close (Ctrl = deselect)"><svg><use href="#i-poly"/></svg></button>
+    <button data-sel="lasso" title="Lasso select: drag around the area (Ctrl = deselect)"><svg><use href="#i-lasso"/></svg></button>
+    <button data-sel="brush" title="Brush select: paint over the area, [ ] size (Ctrl = erase)"><svg><use href="#i-brush"/></svg></button>
+    <button id="sInvert" title="Invert selection (Ctrl+I)"><svg><use href="#i-invert"/></svg></button>
+    <button id="sDelete" title="Delete selected (Del)"><svg><use href="#i-erase"/></svg></button>
+    <span class="strip-sep"></span>
+    <button id="sFit" title="Fit view (F / Space)"><svg><use href="#i-fit"/></svg></button>
+    <button data-view="front" title="Front view"><svg><use href="#i-front"/></svg></button>
+    <button data-view="top" title="Top view"><svg><use href="#i-top"/></svg></button>
+    <button data-view="right" title="Right view"><svg><use href="#i-side"/></svg></button>
+    <button data-view="iso" title="Isometric view"><svg><use href="#i-iso"/></svg></button>
+  </nav>
+</main>
+
+<footer class="statusbar">
+  <span id="statusText">Ready</span>
+  <span class="sep">|</span>
+  <span id="disk"></span>
+</footer>
+<script type="module" src="app.js?v=17"></script>
+</body>
+</html>
